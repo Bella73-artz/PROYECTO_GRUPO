@@ -1,0 +1,42 @@
+{
+    "food_menu": {
+        "Krabby Patty": {
+            "price": 1.25,
+            "time": 5
+        },
+        "Double Krabby Patty": {
+            "price": 1.50,
+            "time": 6
+        },
+        "Triple Krabby Patty": {
+            "price": 3.00,
+            "time": 7
+        },
+        "Coral Bits": {
+            "price": 1.00,
+            "time": 4
+        },
+        "Kelp Rings": {
+            "price": 1.50,
+            "time": 5
+        },
+        "Krabby Meal": {
+            "price": 3.50,
+            "time": 10
+        }
+    },
+    "drink_menu": {
+        "Kelp Shake": {
+            "price": 2.00,
+            "time": 2
+        },
+        "Seafoam Soda": {
+            "price": 2.15,
+            "time": 2
+        },
+        "Mineral Seawater": {
+            "price": 1.00,
+            "time": 1
+        }
+    }
+}

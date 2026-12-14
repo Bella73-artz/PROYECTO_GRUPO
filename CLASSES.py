@@ -5,6 +5,7 @@
 # waiter, - taking orders, serving food, bathroom tickets
 # manager - finances, staff, and restaurant management
 
+import json
 
 class Restaurant:
 
@@ -12,57 +13,35 @@ class Restaurant:
     
     def __init__(self):
 
-        self.food_menu = {
-            "Krabby Patty": {
-                "price": 1.25,
-                "time": 5
-            },
-            "Double Krabby Patty": {
-                "price": 1.50,
-                "time": 6
-            },
-            "Triple Krabby Patty": {
-                "price": 3.00,
-                 "time": 7 
-            },
-            "Coral Bits": { 
-                "price": 1.00,
-                "time": 4
-            },
-            "Kelp Rings": {
-                "price": 1.50,
-                "time": 5
-            },
-            "Krabby Meal": {
-                "price": 3.50,
-                "time": 10
-            }
-        }
-        self.drink_menu = {
-            "Kelp Shake": {
-                "price": 2.00
-            }, 
-            "Seafoam Soda": {
-                "price": 2.15
-            },
-            "Mineral Seawater": {
-                "price": 1.00
-            }
-        }
+        with open ("DATOS/recetas_BELLA.json", "r", encoding="utf-8") as file:
+            recipe_data = json.load(file)
+
+        # LOAD MENU FROM JSON
+
+        with open ("DATOS/menu_BELLA.json", "r", encoding="utf-8") as file:
+            menu_data = json.load(file)
+
+        self.food_menu = menu_data["food_menu"]
+        self.drink_menu = menu_data["drink_menu"]
 
         self.tables = 10
-        self.orders = []
+        self.occupied_tables = set()
 
-        self.ingredients = {
-            "Bread Bun": 20,
-            "Burger Patty": 20,
-            "Tomato": 20,
-            "Lettuce": 20,
-            "Gurkins": 20,
-            "Coral": 20,
-            "Kelp": 20
-        }
+        self.orders = {}
+
         self.money = 500
+
+        #LOAD INVENTORY
+
+        with open ("DATOS/inventario_BELLA.json", "r", encoding="utf-8") as file:
+            self.ingredients = json.load(file)
+
+    def save_inventory(self):
+
+        with open("DATOS/inventario_BELLA.json", "w", encoding="utf-8") as file:
+            json.dump(self.ingredients, file, indent=4)
+
+    # DISPLAY MENUS:
 
     def display_food_menu(self):
         print("---- FOOD MENU ----")
@@ -76,9 +55,55 @@ class Restaurant:
         for drink, details in self.drink_menu.items():
             print(drink, "-", details["price"], "$")
 
-    def placing_order(self):
-        print("Placing order...")
+    
 
+# INVENTORY:
+
+    def check_stock(self, ingredient, quantity):
+        if ingredient not in self.ingredients:
+            return False
+
+        return self.ingredients[ingredient] >= quantity
+
+    def remove_stock(self, ingredient, quantity):
+        if quantity <= 0 or not self.check_stock(ingredient, quantity):
+            return False
+
+        self.ingredients[ingredient] -= quantity
+        return True
+
+    def replenish_stock(self, ingredient, quantity):
+        if ingredient not in self.ingredients or quantity <= 0:
+            return False
+
+        self.ingredients[ingredient] += quantity
+        return True
+
+# ORDERS
+
+    def add_order(self, table, item, quantity, waiter=None):
+
+        if table < 1 or table > self.tables or quantity <= 0:
+            return False
+
+        if item not in self.food_menu and item not in self.drink_menu:
+            return False
+
+        if table not in self.orders:
+            self.orders[table] = {
+                "items": {}, 
+                "waiter": waiter, 
+                "status": "Pending"
+            }
+
+        if item in self.orders[table]["items"]:
+            self.orders[table]["items"][item] += quantity
+        else: 
+            self.orders[table]["items"][item] = quantity
+
+        return True
+    
+        
 
 
 class Client:
@@ -100,16 +125,26 @@ class Client:
     def enter_restaurant(self):
         pass
 
-    
 
 
+#test codes:
 
-
-"""
-for testing:
 
 restaurant = Restaurant()
-client = Client(restaurant)
-client.view_food_menu()
-client.view_drink_menu()
-"""
+
+restaurant.display_food_menu()
+
+restaurant.display_drink_menu()
+
+print(restaurant.check_stock("Burger Patty", 5))
+
+restaurant.replenish_stock("Burger Patty", 20)
+
+print(restaurant.ingredients["Burger Patty"])
+
+restaurant.add_order(1, "Krabby Patty", 2)
+
+print(restaurant.orders)
+
+restaurant.save_inventory()
+

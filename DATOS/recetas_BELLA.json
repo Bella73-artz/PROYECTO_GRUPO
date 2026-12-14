@@ -1,0 +1,47 @@
+
+{
+    "Krabby patty":{
+        "Bread Bun": 1,
+        "Burger Patty": 1,
+        "Tomato": 1,
+        "Lettuce": 1,
+        "Gherkins": 2
+    },
+    "Double Krabby Patty":{
+        "Bread Bun": 1,
+        "Burger Patty": 2,
+        "Tomato": 1,
+        "Lettuce": 1,
+        "Gherkins": 2
+    },
+    "Triple Krabby Patty":{
+        "Bread Bun": 1,
+        "Burger Patty": 3,
+        "Tomato": 1,
+        "Lettuce": 1,
+        "Gherkins": 2
+    },
+    "Coral Bits":{
+        "Coral": 4
+    },
+    "Kelp Rings":{
+        "Kelp": 3
+    },
+    "Krabby Meal":{
+        "Bread Bun": 1,
+        "Burger Patty": 1,
+        "Tomato": 1,
+        "Lettuce": 1,
+        "Gherkins": 2,
+        "Coral": 3
+    },
+    "Kelp Shake":{
+        "Kelp": 2
+    },
+    "Seafoam Soda":{
+        "Kelp": 1,
+        "Coral": 1
+    },
+    "Mineral Seawater":{}
+}
+
