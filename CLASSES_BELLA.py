@@ -11,7 +11,10 @@ class Restaurant:
 
     restaurant_name = "CRUSTACIO CRUJIENTE"
     
+    
     def __init__(self):
+
+        self.waiters = {}
 
         with open ("DATOS/recetas_BELLA.json", "r", encoding="utf-8") as file:
             recipe_data = json.load(file)
@@ -36,6 +39,24 @@ class Restaurant:
         with open ("DATOS/inventario_BELLA.json", "r", encoding="utf-8") as file:
             self.ingredients = json.load(file)
 
+    def register_waiter(self, nombre, apellido, pin):
+        key = (nombre.lower(), apellido.lower())
+
+        if key in self.waiters:
+            return False
+
+        self.waiters[key] = {
+            "nombre": nombre,
+            "apellido": apellido,
+            "pin": pin
+        }
+        return True
+
+    def find_waiter(self, nombre, apellido):
+        key = (nombre.lower(), apellido.lower())
+        return self.waiters.get(key)
+        
+    
     def save_inventory(self):
 
         with open("DATOS/inventario_BELLA.json", "w", encoding="utf-8") as file:
