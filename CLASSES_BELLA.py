@@ -124,8 +124,7 @@ class Restaurant:
 
         return True
     
-        
-
+    
 
 class Client:
     def __init__(self, restaurant):
