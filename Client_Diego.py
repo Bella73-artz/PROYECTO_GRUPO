@@ -1,20 +1,20 @@
-from Classes import Client
+from CLASSES_BELLA import Client
 
 def menu_cliente(restaurante):
     print("Has seleccionado ser un cliente.")
 
     cliente = Client(restaurante)
-    cliente.in_restaurant = False
-    cliente.table = None
 
     while True:
-        print("\n--- MENÚ CLIENTE ---")
+        print("--- MENÚ CLIENTE ---")
         print("1. Ver la carta")
-        print("2. Pedir comida para mi mesa")
-        print("3. Pedir la cuenta y pagar")
-        print("4. Preguntar alguna duda (Bot)")
-        print("5. Ir al baño")
-        print("6. Volver al inicio")
+        print("2. Entrar en el restaurante y elegir mesa")
+        print("3. Pedir comida para mi mesa")
+        print("4. Pedir la cuenta y pagar")
+        print("5. Preguntar alguna duda (Bot)")
+        print("6. Ir al baño")
+        print("7. Salir del restaurante")
+        print("8. Volver al inicio")
 
         opcion_cliente = input("Seleccione una opción: ").strip()
 
@@ -23,49 +23,108 @@ def menu_cliente(restaurante):
             restaurante.display_drink_menu()
 
         elif opcion_cliente == "2":
+            if cliente.in_restaurant:
+                print("Ya estás dentro del restaurante.")
+                continue
+
+            print("Mesas disponibles:")
+
+            for mesa in range(1, restaurante.tables + 1):
+                estado = "OCUPADA" if mesa in restaurante.occupied_tables else "LIBRE"
+                print(f" - Mesa {mesa}: [{estado}]")
+
+            try:
+                mesa = int(input(f"Elige una mesa (1-{restaurante.tables}): "))
+
+                if not (1 <= mesa <= restaurante.tables):
+                    print("Mesa no válida.")
+                    continue
+
+                if mesa in restaurante.occupied_tables:
+                    print("Esta mesa ya está ocupada.")
+                    continue
+
+                cliente.table = mesa
+                cliente.in_restuarant = True
+                restaurante.occupied_tables.add(mesa)
+
+                print(f"Bienvenido. Te has sentado en la mesa {mesa}.")
+
+            except ValueError:
+                print("Introduce un número válido.")
+
+            
+        elif opcion_cliente == "3":
+
             if not cliente.in_restaurant:
                 print("Primero debes entrar en el restaurante.")
                 continue
+
             if cliente.table is None:
                 print("Primero debes sentarte en una mesa.")
                 continue
+
             while True:
                 restaurante.display_food_menu()
                 restaurante.display_drink_menu()
-                item = input("Nombre del producto (o 'FIN' para terminar): ").strip()
+
+                item = input(
+                    "\nNombre del producto (o 'FIN' para terminar): "
+                ).strip()
+
                 if item.upper() == "FIN":
                     break
+
                 if item not in restaurante.food_menu and item not in restaurante.drink_menu:
-                    print(" Ese producto no está en la carta.")
+                    print("Ese producto no está en la carta.")
                     continue
+
                 try:
-                    cant = int(input("¿Cuántas unidades quieres?: "))
-                    if cant <= 0:
+                    cantidad = int(input("¿Cuántas unidades quieres?: "))
+
+                    if cantidad <= 0:
                         print("Cantidad no válida.")
                         continue
-                    restaurante.add_order(
-                        cliente.table, item, cant, waiter="Cliente (Mesa)"
-                    )
-                    print(f" Añadido a la mesa {cliente.table}.")
-                except ValueError:
-                    print(" Introduce un número entero.")
 
-        elif opcion_cliente == "3":
+                    pedido_correcto = restaurante.add_order(
+                        cliente.table,
+                        item,
+                        cantidad,
+                        waiter="Cliente (Mesa)"
+                    )
+
+                    if pedido_correcto:
+                        print(f"Añadido a la mesa {cliente.table}.")
+                    else:
+                        print("No se pudo añadir el producto al pedido.")
+
+                except ValueError:
+                    print("Introduce un número entero.")
+
+        elif opcion_cliente == "4":
+            if not cliente.in_restaurant or cliente.table is None:
+                print("Primero debes entrar en el restaurante.")
+                continue
+
             if cliente.table not in restaurante.orders:
                 print("No tienes ningún pedido activo.")
             else:
                 print("La función de cobro debe conectarse con el módulo de cuentas.")
 
-        elif opcion_cliente == "4":
-            bot_preguntas_frecuentes(restaurante)
+
 
         elif opcion_cliente == "5":
+            bot_preguntas_frecuentes(restaurante)
+
+        elif opcion_cliente == "6":
             if not cliente.in_restaurant:
                 print("Primero debes entrar en el restaurante.")
                 continue
+
             if cliente.table is None:
                 print("Primero debes sentarte en una mesa.")
                 continue
+
             print("El baño está al fondo a la derecha.")
             print("1. Solicitar ticket")
             print("2. Utilizar ticket")
@@ -74,36 +133,59 @@ def menu_cliente(restaurante):
 
             if opcion_bano == "1":
                 cliente.bathroom_ticket = True
-                print(" Ticket concedido.")
+                print("Ticket concedido.")
+
             elif opcion_bano == "2":
                 if cliente.bathroom_ticket:
-                    print(" Acceso concedido, no te olvides de dejarlo limpio.")
+                    print("Acceso concedido, no te olvides de dejarlo limpio.")
                     cliente.bathroom_ticket = False
                 else:
-                    print(" No tienes un ticket. Solicítalo primero.")
+                    print("No tienes un ticket. Solicítalo primero.")
 
-        elif opcion_cliente == "6":
+            else:
+                print("Opción no válida.")
+
+        elif opcion_cliente == "7":
+            if not cliente.in_restaurant:
+                print("No estás dentro del restaurante.")
+                continue
+            
+            if cliente.table in restaurante.orders:
+                print("Primero debes pagar tu cuenta antes de salir.")
+                continue
+
+            restaurante.occupied_tables.discard(cliente.table)
+
+            print(f"Gracias por tu visita. ¡Hasta pronto!")
+
+            cliente.table = None
+            cliente.in_restaurant = False
+            cliente.bathroom_ticket = False
+
+        elif opcion_cliente == "8":
             if cliente.in_restaurant:
                 print("Primero debes salir del restaurante.")
                 continue
+
             break
 
         else:
-            print("No te entiendo.")
+            print("Opción no válida.")
 
 
 def bot_preguntas_frecuentes(restaurante):
     while True:
-        print("--- ASISTENTE VIRTUAL DEL RESTAURANTE ---")
+        print("\n--- ASISTENTE VIRTUAL DEL RESTAURANTE ---")
         print("1. ¿Cuál es el horario del restaurante?")
         print("2. ¿Tenéis opciones sin gluten o sin lácteos?")
         print("3. ¿Cómo consigo el ticket del baño?")
         print("4. ¿Cuál es la clave del WiFi?")
         print("5. Volver atrás")
+
         duda = input("Elige una pregunta (1-5): ").strip()
 
         if duda == "1":
-            print(" BOT: Abrimos todos los días de 13:00 a 16:30 y de 20:00 a 00:00.")
+            print("BOT: Abrimos todos los días de 13:00 a 16:30 y de 20:00 a 00:00.")
 
         elif duda == "2":
             print(" BOT: Puedes consultar nuestra carta para conocer los productos disponibles.")
