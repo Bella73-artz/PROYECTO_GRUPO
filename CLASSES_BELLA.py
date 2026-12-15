@@ -39,7 +39,22 @@ class Restaurant:
         with open ("DATOS/inventario_BELLA.json", "r", encoding="utf-8") as file:
             self.ingredients = json.load(file)
 
-    def register_waiter(self, nombre)
+    def register_waiter(self, nombre, apellido, pin):
+        key = (nombre.lower(), apellido.lower())
+
+        if key in self.waiters:
+            return False
+
+        self.waiters[key] = {
+            "nombre": nombre,
+            "apellido": apellido,
+            "pin": pin
+        }
+        return True
+
+    def find_waiter(self, nombre, apellido):
+        key = (nombre.lower(), apellido.lower())
+        return self.waiters.get(key)
         
     
     def save_inventory(self):
