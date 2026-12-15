@@ -133,6 +133,8 @@ class Client:
         self.bathroom_ticket = False
         self.food = None
         self.drink = None
+        self.in_restuarant = False
+        self.table = False
 
     def view_food_menu(self):
         self.restaurant.display_food_menu()
