@@ -70,7 +70,7 @@ def sesion_camarero(restaurant, camarero_activo):
     )
 
     while True:
-        print(f"\n PANEL CAMARERO: {nombre_completo}")
+        print(f"PANEL CAMARERO: {nombre_completo}")
         print("1. Ver mesas disponibles y ocupadas")
         print("2. Tomar pedido a una mesa")
         print("3. Ver pedidos activos")
@@ -81,11 +81,15 @@ def sesion_camarero(restaurant, camarero_activo):
 
         # Ver estado de las mesas
         if opcion == "1":
-            print("\nEstado de las mesas:")
+            print("Estado de las mesas:")
 
             for mesa in range(1, restaurant.tables + 1):
                 estado = "OCUPADA" if mesa in restaurant.occupied_tables else "LIBRE"
                 print(f" - Mesa {mesa:2}: [{estado}]")
+
+            if mesa not in restaurant.occupied_tables:
+                print("Esta mesa está libre. Primero debe ser ocupada por un cliente.")
+            continue
 
         # Tomar pedido a una mesa
         elif opcion == "2":
@@ -101,12 +105,12 @@ def sesion_camarero(restaurant, camarero_activo):
                 continue
 
             while True:
-                print("\n--- CARTA ---")
+                print("--- CARTA ---")
                 restaurant.display_food_menu()
                 restaurant.display_drink_menu()
 
                 item = input(
-                    "\nNombre del producto (o 'FIN' para terminar): "
+                    "Nombre del producto (o 'FIN' para terminar): "
                 ).strip()
 
                 if item.upper() == "FIN":
