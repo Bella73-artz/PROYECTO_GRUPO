@@ -1,1 +1,20 @@
-[]
+[
+    {
+        "fecha": "2026-12-16 17:57:09",
+        "mesa": 3,
+        "camarero": "Cliente (Mesa)",
+        "items": {
+            "Coral Bits": 3
+        },
+        "total": 3.0
+    },
+    {
+        "fecha": "2026-12-16 19:49:47",
+        "mesa": 2,
+        "camarero": "Cliente (Mesa)",
+        "items": {
+            "Krabby Patty": 1
+        },
+        "total": 1.25
+    }
+]

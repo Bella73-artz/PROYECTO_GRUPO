@@ -61,7 +61,7 @@ class Cook:
             print("No hay pedidos en cocina.")
             return
         for table, order in sorted(orders.items()):
-            print(f"\nMesa {table} | Estado: {order['status']} | "
+            print(f"Mesa {table} | Estado: {order['status']} | "
                   f"Camarero: {order['waiter']}")
             for item, quantity in order["items"].items():
                 print(f"   - {quantity}x {item}")
@@ -121,7 +121,7 @@ def menu_cook(restaurant):
     print("Has seleccionado ser cocinero.")
 
     while True:
-        print("\n--- PANEL COCINERO ---")
+        print("--- PANEL COCINERO ---")
         print("1. Ver pedidos")
         print("2. Preparar un pedido")
         print("3. Volver al inicio")

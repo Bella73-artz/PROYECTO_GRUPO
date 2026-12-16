@@ -20,15 +20,15 @@ MAIN.PY: es el archivo que hay que ejecutar. Crea el restaurante y deja elegir e
 
 CLASSES_BELLA.py: la clase Restaurant (menús, mesas, pedidos, inventario y dinero) y la clase Client.
 
-CLIENT.PY: el menú del cliente.
+client_Diego.py: el menú del cliente.
 
-WAITER.PY: el menú del camarero (registro e inicio de sesión con PIN).
+Camarero_Diego.py: el menú del camarero (registro e inicio de sesión con PIN).
 
-COOK.PY: la clase Cook y el menú del cocinero.
+cook_Alejandro.py: la clase Cook y el menú del cocinero.
 
-MANAGER.PY: la clase Manager y el menú del gerente.
+manager_Alejandro.py: la clase Manager y el menú del gerente.
 
-CUENTAS.PY: calcula las cuentas, cobra y guarda el historial.
+Cuentas_alejandro.py: calcula las cuentas, cobra y guarda el historial.
 
 DATOS: los archivos json con el menú, las recetas, el inventario y el historial.
 
@@ -45,7 +45,7 @@ DATOS: los archivos json con el menú, las recetas, el inventario y el historial
 
 ## Authors
 
-- [@Bella73](ttps://github.com/Bella73)
+- [@Bella73](https://github.com/Bella73)
 
 - [@AlejandroSolidoLiquido](https://github.com/AlejandroSolidoLiquido)
 

@@ -20,6 +20,7 @@ class Restaurant:
             recipe_data = json.load(file)
 
         self.recipes = recipe_data
+        self.client = None
 
         # LOAD MENU FROM JSON
 
@@ -108,6 +109,9 @@ class Restaurant:
             return False
 
         if item not in self.food_menu and item not in self.drink_menu:
+            return False
+
+        if table in self.orders and self.orders[table]["status"] != "Pending":
             return False
 
         if table not in self.orders:

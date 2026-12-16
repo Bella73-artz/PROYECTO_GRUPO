@@ -13,7 +13,7 @@ def main():
 
     # El programa se repite hasta que se elige salir
     while True:
-        print(f"\n===== {restaurant.restaurant_name} =====")
+        print(f"===== {restaurant.restaurant_name} =====")
         print("1. Cliente")
         print("2. Camarero")
         print("3. Cocinero")

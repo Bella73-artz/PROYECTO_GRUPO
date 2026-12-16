@@ -6,7 +6,9 @@ def menu_cliente(restaurante):
     print("Has seleccionado ser un cliente.")
 
     # Instanciamos un objeto cliente asociado al restaurante actual
-    cliente = Client(restaurante)
+    if restaurante.client is None:
+        restaurante.client = Client(restaurante)
+    cliente = restaurante.client
     # Bucle principal del menú del cliente
     while True:
         print("--- MENÚ CLIENTE ---")
@@ -55,7 +57,7 @@ def menu_cliente(restaurante):
 
                 # Si todo es correcto, asignamos la mesa al cliente y marcamos que está dentro del restaurante
                 cliente.table = mesa
-                cliente.in_restuarant = True
+                cliente.in_restaurant = True
                 restaurante.occupied_tables.add(mesa)
 
                 print(f"Bienvenido. Te has sentado en la mesa {mesa}.")
@@ -81,7 +83,7 @@ def menu_cliente(restaurante):
                 restaurante.display_drink_menu()
 
                 item = input(
-                    "\nNombre del producto (o 'FIN' para terminar): "
+                    "Nombre del producto (o 'FIN' para terminar): "
                 ).strip()
 
                 if item.upper() == "FIN":
@@ -107,7 +109,8 @@ def menu_cliente(restaurante):
                         waiter="Cliente (Mesa)"
                     )
 
-                    if pedido_correcto:
+                    if pedido_correcto: 
+                        restaurante.occupied_tables.add(cliente.table)
                         print(f"Añadido a la mesa {cliente.table}.")
                     else:
                         print("No se pudo añadir el producto al pedido.")
@@ -182,10 +185,6 @@ def menu_cliente(restaurante):
 
         # Volver al inicio
         elif opcion_cliente == "8":
-            if cliente.in_restaurant:
-                print("Primero debes salir del restaurante.")
-                continue
-
             break
 
         else:
@@ -194,7 +193,7 @@ def menu_cliente(restaurante):
 
 def bot_preguntas_frecuentes(restaurante):
     while True:
-        print("\n--- ASISTENTE VIRTUAL DEL RESTAURANTE ---")
+        print("--- ASISTENTE VIRTUAL DEL RESTAURANTE ---")
         print("1. ¿Cuál es el horario del restaurante?")
         print("2. ¿Tenéis opciones sin gluten o sin lácteos?")
         print("3. ¿Cómo consigo el ticket del baño?")
