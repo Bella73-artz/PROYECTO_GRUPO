@@ -7,7 +7,7 @@ def menu_cliente(restaurante):
     cliente.in_restaurant = False
     cliente.table = None
 
-    while cliente.in_restaurant == True:
+    while True:
         print("--- MENÚ CLIENTE ---")
         print("1. Ver la carta")
         print("2. Pedir comida para mi mesa")
@@ -103,7 +103,7 @@ def bot_preguntas_frecuentes(restaurante):
         duda = input("Elige una pregunta (1-5): ").strip()
 
         if duda == "1":
-            print(" BOT: Abrimos todos los días de 13:00 a 16:30 y de 20:00 a 00:00.")
+            print("BOT: Abrimos todos los días de 13:00 a 16:30 y de 20:00 a 00:00.")
 
         elif duda == "2":
             print(" BOT: Puedes consultar nuestra carta para conocer los productos disponibles.")

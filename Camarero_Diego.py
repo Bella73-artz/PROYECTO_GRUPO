@@ -1,10 +1,11 @@
 # Función para mostrar el menú de opciones del camarero
+from Cuentas import charge_table
 
 def menu_camarero(restaurant):
     print("Has seleccionado ser un camarero.")
 
     while True:
-        print("\n ACCESO CAMAREROS ")
+        print(" ACCESO CAMAREROS ")
         print("1. Registrarse como camarero")
         print("2. Iniciar sesión")
         print("3. Volver al inicio")
@@ -87,14 +88,13 @@ def sesion_camarero(restaurant, camarero_activo):
                 estado = "OCUPADA" if mesa in restaurant.occupied_tables else "LIBRE"
                 print(f" - Mesa {mesa:2}: [{estado}]")
 
-            if mesa not in restaurant.occupied_tables:
-                print("Esta mesa está libre. Primero debe ser ocupada por un cliente.")
-            continue
-
         # Tomar pedido a una mesa
         elif opcion == "2":
             try:
                 mesa = int(input(f"Número de mesa (1-{restaurant.tables}): "))
+
+                if mesa not in restaurant.occupied_tables:
+                    print("Esta mesa está libre. Primero debe ser ocupada por un cliente.")
 
                 if not (1 <= mesa <= restaurant.tables):
                     print("Mesa no válida.")
@@ -164,14 +164,14 @@ def sesion_camarero(restaurant, camarero_activo):
         # Cobrar cuenta de una mesa
         elif opcion == "4":
             try:
-                mesa = int(input("Mesa a cobrar: "))
+                mesa = int(input("¿De qué mesa desea cobrar?: "))
 
                 if mesa not in restaurant.orders:
                     print("Esta mesa no tiene ningún pedido activo.")
                     continue
 
-                print("La función de cobro debe conectarse con el módulo de cuentas.")
-
+                charge_table(restaurant, mesa)
+                
             except ValueError:
                 print("Número no válido.")
 

@@ -19,6 +19,8 @@ class Restaurant:
         with open ("DATOS/recetas_BELLA.json", "r", encoding="utf-8") as file:
             recipe_data = json.load(file)
 
+        self.recipes = recipe_data
+
         # LOAD MENU FROM JSON
 
         with open ("DATOS/menu_BELLA.json", "r", encoding="utf-8") as file:
@@ -76,8 +78,6 @@ class Restaurant:
         for drink, details in self.drink_menu.items():
             print(drink, "-", details["price"], "$")
 
-    
-
 # INVENTORY:
 
     def check_stock(self, ingredient, quantity):
@@ -126,26 +126,62 @@ class Restaurant:
     
     
 
+
 class Client:
     def __init__(self, restaurant):
         self.restaurant = restaurant
         self.bathroom_ticket = False
         self.food = None
         self.drink = None
-        self.in_restuarant = False
-        self.table = False
+        self.in_restaurant = False
+        self.table = None
 
     def view_food_menu(self):
         self.restaurant.display_food_menu()
 
     def view_drink_menu(self):
-            self.restaurant.display_drink_menu()
-
-    def place_order(self):
-        print("placing order...")
+        self.restaurant.display_drink_menu()
 
     def enter_restaurant(self):
-        pass
+        if self.in_restaurant:
+            print("Ya estás dentro del restaurante.")
+            return False
+
+        available_tables = [
+            mesa for mesa in range(1, self.restaurant.tables + 1)
+            if mesa not in self.restaurant.occupied_tables
+        ]
+
+        if not available_tables:
+            print("no hay mesas disponibles en este momento.")
+            return False
+
+        print(f"Mesas disponibles: {available_tables}")
+
+        try:
+            mesa = int(input("Elige una mesa (1-10):"))
+        except ValueError:
+            print("Entrada no válida. Debes ingresar un número.")
+            return False
+
+        if mesa not in available_tables:
+            print("Mesa no disponible.")
+            return False
+
+        self.table = mesa
+        self.in_restaurant = True
+        self.restaurant.occupied_tables.add(mesa)
+
+        print(f"Bienvenido al restaurante {self.restaurant.restaurant_name}. Te has sentado en la mesa {mesa}.")
+        return True
+
+    def place_order(self, item, quantity):
+        if not self.in_restaurant or self.table is None:
+            print("Primero debes entrar y sentarte.")
+            return False
+
+        return self.restaurant.add_order(
+            self.table, item, quantity, waiter="Cliente (Mesa)")
 
 
 

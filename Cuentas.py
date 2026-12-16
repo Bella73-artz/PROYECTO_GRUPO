@@ -2,7 +2,7 @@ import json
 from datetime import datetime
 
 HISTORY_FILE = "DATOS/historial.json"
-READY_STATUS = "Preparado"
+READY_STATUS = "Ready"
 
 
 def get_price(restaurant, item):
@@ -79,6 +79,9 @@ def charge_table(restaurant, table):
     save_history(history)
 
     del restaurant.orders[table]
+
+# discard() doesn't produce an error if the table is already absent. (rather than remove(), which raises a KeyError if the table is not present)
+    restaurant.occupied_tables.discard(table)
 
     print(f"Cobrado {total:.2f} $. ¡Gracias por su visita!")
     return True

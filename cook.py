@@ -12,15 +12,9 @@ class Cook:
         self.restaurant = restaurant
         self.recipes = self._load_recipes()
 
-    def _load_recipes(self):
-        try:
-            with open(RECIPES_FILE, "r", encoding="utf-8") as file:
-                data = json.load(file)
-        except (FileNotFoundError, json.JSONDecodeError):
-            return {}
-        if isinstance(data, dict) and "recipes" in data:
-            return data["recipes"]
-        return data
+    def __init__(self, restaurant):
+        self.restaurant = restaurant
+        self.recipes = restaurant.recipes
 
     def _menu_entry(self, item):
         if item in self.restaurant.food_menu:
