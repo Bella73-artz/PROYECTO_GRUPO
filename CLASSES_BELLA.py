@@ -179,28 +179,3 @@ class Client:
 
         return self.restaurant.add_order(
             self.table, item, quantity, waiter="Cliente (Mesa)")
-
-
-
-#test codes:
-
-"""
-restaurant = Restaurant()
-
-restaurant.display_food_menu()
-
-restaurant.display_drink_menu()
-
-print(restaurant.check_stock("Burger Patty", 5))
-
-restaurant.replenish_stock("Burger Patty", 20)
-
-print(restaurant.ingredients["Burger Patty"])
-
-restaurant.add_order(1, "Krabby Patty", 2)
-
-print(restaurant.orders)
-
-restaurant.save_inventory()
-
-"""
