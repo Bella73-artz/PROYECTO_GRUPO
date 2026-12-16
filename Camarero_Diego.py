@@ -1,5 +1,5 @@
 # Función para mostrar el menú de opciones del camarero
-from Cuentas import charge_table
+from Cuentas_alejandro import charge_table
 
 def menu_camarero(restaurant):
     print("Has seleccionado ser un camarero.")

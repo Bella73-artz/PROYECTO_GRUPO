@@ -1,8 +1,8 @@
 from CLASSES_BELLA import Restaurant
 from Client_Diego import menu_cliente
 from Camarero_Diego import menu_camarero
-from cook import menu_cook
-from manager import menu_manager
+from cook_Alejandro import menu_cook
+from manager_Alejandro import menu_manager
 
 
 def main():

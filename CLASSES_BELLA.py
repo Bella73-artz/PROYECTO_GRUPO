@@ -123,9 +123,6 @@ class Restaurant:
             self.orders[table]["items"][item] = quantity
 
         return True
-    
-    
-
 
 class Client:
     def __init__(self, restaurant):

@@ -1,4 +1,4 @@
-from Cuentas import load_history
+from Cuentas_alejandro import load_history
 
 class Manager:
     def __init__(self, restaurant):
