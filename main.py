@@ -1,5 +1,5 @@
 from CLASSES_BELLA import Restaurant
-from Client import menu_cliente
+from Client_Diego import menu_cliente
 from Camarero_Diego import menu_camarero
 from cook import menu_cook
 from manager import menu_manager

@@ -1,5 +1,4 @@
-from cuentas import load_history
-
+from Cuentas import load_history
 
 class Manager:
     def __init__(self, restaurant):
@@ -8,18 +7,18 @@ class Manager:
     def show_money_and_sales(self):
         history = load_history()
         total_sales = sum(sale["total"] for sale in history)
-        print(f"\nDinero actual del restaurante: {self.restaurant.money:.2f} $")
+        print(f"Dinero actual del restaurante: {self.restaurant.money:.2f} $")
         print(f"Pedidos cobrados: {len(history)}")
         print(f"Ventas totales: {total_sales:.2f} $")
 
     def show_inventory(self):
-        print("\n--- INVENTARIO ---")
+        print("--- INVENTARIO ---")
         for ingredient, quantity in sorted(self.restaurant.ingredients.items()):
             print(f"  {ingredient:<25} {quantity}")
 
     def replenish(self):
         self.show_inventory()
-        ingredient = input("\nIngrediente a reponer: ").strip()
+        ingredient = input("Ingrediente a reponer: ").strip()
 
         if ingredient not in self.restaurant.ingredients:
             print("Ese ingrediente no existe en el inventario.")
@@ -42,7 +41,7 @@ class Manager:
         if not history:
             print("Todavía no hay pedidos en el historial.")
             return
-        print("\n--- HISTORIAL ---")
+        print("--- HISTORIAL ---")
         for sale in history:
             items = ", ".join(f"{q}x {i}" for i, q in sale["items"].items())
             print(f"{sale['fecha']} | Mesa {sale['mesa']} | "
@@ -55,7 +54,7 @@ def menu_manager(restaurant):
     print("Has seleccionado ser gerente.")
 
     while True:
-        print("\n--- PANEL GERENTE ---")
+        print("--- PANEL GERENTE ---")
         print("1. Ver dinero y ventas")
         print("2. Ver inventario")
         print("3. Reponer ingredientes")

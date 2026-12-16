@@ -151,7 +151,7 @@ class Client:
 
 #test codes:
 
-
+"""
 restaurant = Restaurant()
 
 restaurant.display_food_menu()
@@ -170,3 +170,4 @@ print(restaurant.orders)
 
 restaurant.save_inventory()
 
+"""

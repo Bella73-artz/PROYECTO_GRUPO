@@ -26,7 +26,7 @@ def calculate_total(restaurant, table):
 
 
 def print_bill(restaurant, table):
-    print(f"\n===== CUENTA MESA {table} - {restaurant.restaurant_name} =====")
+    print(f"===== CUENTA MESA {table} - {restaurant.restaurant_name} =====")
     for item, (qty, price, sub) in calculate_subtotals(restaurant, table).items():
         print(f"  {qty}x {item:<25} {price:>6.2f} $  =  {sub:>7.2f} $")
     print(f"  {'TOTAL':<34} {calculate_total(restaurant, table):>7.2f} $")
