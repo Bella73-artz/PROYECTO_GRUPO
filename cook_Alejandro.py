@@ -1,4 +1,6 @@
 import time
+from rich import print
+from rich.panel import Panel
 
 # Nombre de la clave del tiempo de preparación en el menú
 TIME_KEYS = ("time",)
@@ -121,10 +123,11 @@ def menu_cook(restaurant):
     print("Has seleccionado ser cocinero.")
 
     while True:
-        print("--- PANEL COCINERO ---")
-        print("1. Ver pedidos")
-        print("2. Preparar un pedido")
-        print("3. Volver al inicio")
+        print(Panel.fit(
+            "1. Ver pedidos"
+            "2. Preparar un pedido"
+            "3. Volver al inicio",
+            title="👨‍🍳 PANEL COCINERO", border_style="cyan"))
 
         option = input("Seleccione una opción: ").strip()
 

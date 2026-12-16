@@ -1,6 +1,8 @@
 # Importamos la clase Client y la función de cobro del módulo de cuentas
 from CLASSES_BELLA import Client
 from Cuentas_alejandro import charge_table
+from rich import print
+from rich.panel import Panel
 
 def menu_cliente(restaurante):
     print("Has seleccionado ser un cliente.")
@@ -11,15 +13,16 @@ def menu_cliente(restaurante):
     cliente = restaurante.client
     # Bucle principal del menú del cliente
     while True:
-        print("--- MENÚ CLIENTE ---")
-        print("1. Ver la carta") 
-        print("2. Entrar en el restaurante y elegir mesa")
-        print("3. Pedir comida para mi mesa")
-        print("4. Pedir la cuenta y pagar")
-        print("5. Preguntar alguna duda (Bot)")
-        print("6. Ir al baño")
-        print("7. Salir del restaurante")
-        print("8. Volver al inicio")
+        print(Panel.fit(
+            "1. Ver la carta"
+            "2. Entrar en el restaurante y elegir mesa"
+            "3. Pedir comida para mi mesa"
+            "4. Pedir la cuenta y pagar"
+            "5. Preguntar alguna duda (Bot)"
+            "6. Ir al baño"
+            "7. Salir del restaurante"
+            "8. Volver al inicio",
+            title="🙋 MENÚ CLIENTE", border_style="cyan"))
 
         opcion_cliente = input("Seleccione una opción: ").strip()
 
@@ -39,7 +42,7 @@ def menu_cliente(restaurante):
 
             # Mostramos el estado (LIBRE/OCUPADA) de todas las mesas del local
             for mesa in range(1, restaurante.tables + 1):
-                estado = "OCUPADA" if mesa in restaurante.occupied_tables else "LIBRE"
+                estado = "[red]OCUPADA[/red]" if mesa in restaurante.occupied_tables else "[green]LIBRE[/green]"
                 print(f" - Mesa {mesa}: [{estado}]")
 
             try:

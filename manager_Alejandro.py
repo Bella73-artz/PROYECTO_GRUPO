@@ -1,5 +1,8 @@
 # Importamos la función que lee el historial de pedidos cobrados (está en Cuentas)
 from Cuentas_alejandro import load_history
+from rich import print
+from rich.table import Table
+from rich.panel import Panel
 
 class Manager:
     def __init__(self, restaurant):
@@ -74,6 +77,14 @@ def menu_manager(restaurant):
         print("3. Reponer ingredientes")
         print("4. Ver historial de pedidos")
         print("5. Volver al inicio")
+
+        print(Panel.fit(
+            "1. Ver dinero y ventas"
+            "2. Ver inventario"
+            "3. Reponer ingredientes"
+            "4. Ver historial de pedidos"
+            "5. Volver al inicio",
+            title="💼 PANEL GERENTE", border_style="cyan"))
 
         option = input("Seleccione una opción: ").strip()
 

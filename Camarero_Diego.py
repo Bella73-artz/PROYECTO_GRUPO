@@ -1,14 +1,18 @@
 # Función para mostrar el menú de opciones del camarero
 from Cuentas_alejandro import charge_table
+from rich import print 
+from rich.panel import Panel
 
 def menu_camarero(restaurant):
     print("Has seleccionado ser un camarero.")
 
     while True:
-        print(" ACCESO CAMAREROS ")
-        print("1. Registrarse como camarero")
-        print("2. Iniciar sesión")
-        print("3. Volver al inicio")
+
+        print(Panel.fit(
+            "1. Registrarse como camarero"
+            "2. Iniciar sesión"
+            "3. Volver al inicio",
+            title="🤵 ACCESO CAMAREROS", border_style="magenta"))
 
         opcion_camarero = input("Seleccione una opción: ").strip()
 
@@ -78,6 +82,14 @@ def sesion_camarero(restaurant, camarero_activo):
         print("4. Cobrar cuenta de una mesa")
         print("5. Cerrar sesión")
 
+        print(Panel.fit(
+            "1. Ver mesas disponibles y ocupadas"
+            "2. Tomar pedido a una mesa"
+            "3. Ver pedidos activos"
+            "4. Cobrar cuenta de una mesa"
+            "5. Cerrar sesión"
+            title="🤵 PANEL CAMARERO", border_style="magenta"))
+
         opcion = input("Seleccione una opción: ").strip()
 
         # Ver estado de las mesas
@@ -85,7 +97,7 @@ def sesion_camarero(restaurant, camarero_activo):
             print("Estado de las mesas:")
 
             for mesa in range(1, restaurant.tables + 1):
-                estado = "OCUPADA" if mesa in restaurant.occupied_tables else "LIBRE"
+                estado = "[red]OCUPADA[/red]" if mesa in restaurant.occupied_tables else "[green]LIBRE[/green]"
                 print(f" - Mesa {mesa:2}: [{estado}]")
 
         # Tomar pedido a una mesa

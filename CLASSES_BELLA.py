@@ -6,6 +6,8 @@
 # manager - finances, staff, and restaurant management
 
 import json
+from rich import print
+from rich.table import Table
 
 class Restaurant:
 
@@ -68,16 +70,26 @@ class Restaurant:
     # DISPLAY MENUS:
 
     def display_food_menu(self):
-        print("---- FOOD MENU ----")
+        table = Table(title="🍔 FOOD MENU")
+        table.add_column("Producto", style="cyan")
+        table.add_column("Precio", justify="right", style="green")
 
         for food, details in self.food_menu.items():
-            print(food, "-", details["price"], "$")
+            table.add_row(food, f"{details['price']:.2f} $")
+
+        print(table)
 
     def display_drink_menu(self):
-        print("---- DRINK MENU ----")
+        table = Table(title="🥤 DRINK MENU")
+        table.add_column("Producto", style="cyan")
+        table.add_column("Precio", justify="right", style="green")
 
         for drink, details in self.drink_menu.items():
-            print(drink, "-", details["price"], "$")
+            table.add_row(drink, f"{details['price']:.2f} $")
+
+        print(table)
+
+
 
 # INVENTORY:
 

@@ -1,5 +1,8 @@
 import json
 from datetime import datetime
+from rich import print
+from rich.table import Table
+from rich.panel import Panel
 
 # Archivo donde se guardan los pedidos ya cobrados
 HISTORY_FILE = "DATOS/historial.json"
@@ -34,11 +37,17 @@ def calculate_total(restaurant, table):
 
 def print_bill(restaurant, table):
     # Enseña la cuenta por pantalla: una línea por producto y el total al final
-    print(f"===== CUENTA MESA {table} - {restaurant.restaurant_name} =====")
+    total = calculate_total(restaurant, table)
+    bill = Table(title=f"🧾 CUENTA MESA {table}", caption=restaurant.restaurant_name, show_footer=True)
+    bill.add_column("Cant.", justify="right")
+    bill.add_column("Producto", style="cyan", footer="TOTAL")
+    bill.add_column("Precio", justify="right")
+    bill.add_column("Subtotal", justify="right", style="green", footer=f"{total:.2f} $")
+
     for item, (qty, price, sub) in calculate_subtotals(restaurant, table).items():
-        print(f"  {qty}x {item:<25} {price:>6.2f} $  =  {sub:>7.2f} $")
-    print(f"  {'TOTAL':<34} {calculate_total(restaurant, table):>7.2f} $")
-    print("=" * 45)
+        bill.add_row(str(qty), item, f"{price:.2f} $", f"{sub:.2f} $")
+
+    print(bill)
 
 
 def load_history():
