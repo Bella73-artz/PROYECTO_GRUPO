@@ -12,6 +12,9 @@ Hay que tener Python istalado. Una vez istalado abrimos una terminal dentro del 
 ```bash
   python main.py
 ```
+Tambien tienes que tener instalado la libreria Rich: 
+```bash
+  python -m pip install rich pyfiglet
 
 
 ## Documentos

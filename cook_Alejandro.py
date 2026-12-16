@@ -124,9 +124,9 @@ def menu_cook(restaurant):
 
     while True:
         print(Panel.fit(
-            "1. Ver pedidos"
-            "2. Preparar un pedido"
-            "3. Volver al inicio",
+            "1. Ver pedidos\n"
+            "2. Preparar un pedido\n"
+            "3. Volver al inicio\n",
             title="👨‍🍳 PANEL COCINERO", border_style="cyan"))
 
         option = input("Seleccione una opción: ").strip()

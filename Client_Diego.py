@@ -14,14 +14,14 @@ def menu_cliente(restaurante):
     # Bucle principal del menú del cliente
     while True:
         print(Panel.fit(
-            "1. Ver la carta"
-            "2. Entrar en el restaurante y elegir mesa"
-            "3. Pedir comida para mi mesa"
-            "4. Pedir la cuenta y pagar"
-            "5. Preguntar alguna duda (Bot)"
-            "6. Ir al baño"
-            "7. Salir del restaurante"
-            "8. Volver al inicio",
+            "1. Ver la carta\n"
+            "2. Entrar en el restaurante y elegir mesa\n"
+            "3. Pedir comida para mi mesa\n"
+            "4. Pedir la cuenta y pagar\n"
+            "5. Preguntar alguna duda (Bot)\n"
+            "6. Ir al baño\n"
+            "7. Salir del restaurante\n"
+            "8. Volver al inicio\n",
             title="🙋 MENÚ CLIENTE", border_style="cyan"))
 
         opcion_cliente = input("Seleccione una opción: ").strip()
@@ -196,12 +196,13 @@ def menu_cliente(restaurante):
 
 def bot_preguntas_frecuentes(restaurante):
     while True:
-        print("--- ASISTENTE VIRTUAL DEL RESTAURANTE ---")
-        print("1. ¿Cuál es el horario del restaurante?")
-        print("2. ¿Tenéis opciones sin gluten o sin lácteos?")
-        print("3. ¿Cómo consigo el ticket del baño?")
-        print("4. ¿Cuál es la clave del WiFi?")
-        print("5. Volver atrás")
+        print(Panel.fit(
+                    "1. ¿Cuál es el horario del restaurante?\n"
+                    "2. ¿Tenéis opciones sin gluten o sin lácteos?\n"
+                    "3. ¿Cómo consigo el ticket del baño?\n"
+                    "4. ¿Cuál es la clave del WiFi?\n"
+                    "5. Volver atrás\n",
+                    title="ASISTENTE VIRTUAL DEL RESTAURANTE", border_style="blue"))
 
         duda = input("Elige una pregunta (1-5): ").strip()
 

@@ -9,9 +9,9 @@ def menu_camarero(restaurant):
     while True:
 
         print(Panel.fit(
-            "1. Registrarse como camarero"
-            "2. Iniciar sesión"
-            "3. Volver al inicio",
+            "1. Registrarse como camarero\n"
+            "2. Iniciar sesión\n"
+            "3. Volver al inicio\n",
             title="🤵 ACCESO CAMAREROS", border_style="magenta"))
 
         opcion_camarero = input("Seleccione una opción: ").strip()
@@ -75,19 +75,12 @@ def sesion_camarero(restaurant, camarero_activo):
     )
 
     while True:
-        print(f"PANEL CAMARERO: {nombre_completo}")
-        print("1. Ver mesas disponibles y ocupadas")
-        print("2. Tomar pedido a una mesa")
-        print("3. Ver pedidos activos")
-        print("4. Cobrar cuenta de una mesa")
-        print("5. Cerrar sesión")
-
         print(Panel.fit(
-            "1. Ver mesas disponibles y ocupadas"
-            "2. Tomar pedido a una mesa"
-            "3. Ver pedidos activos"
-            "4. Cobrar cuenta de una mesa"
-            "5. Cerrar sesión"
+            "1. Ver mesas disponibles y ocupadas\n"
+            "2. Tomar pedido a una mesa\n"
+            "3. Ver pedidos activos\n"
+            "4. Cobrar cuenta de una mesa\n"
+            "5. Cerrar sesión\n",
             title="🤵 PANEL CAMARERO", border_style="magenta"))
 
         opcion = input("Seleccione una opción: ").strip()

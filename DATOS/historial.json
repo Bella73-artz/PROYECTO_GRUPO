@@ -1,20 +1,21 @@
 [
     {
-        "fecha": "2026-12-16 17:57:09",
-        "mesa": 3,
+        "fecha": "2026-12-16 22:15:29",
+        "mesa": 1,
         "camarero": "Cliente (Mesa)",
         "items": {
-            "Coral Bits": 3
+            "Krabby Meal": 1
         },
-        "total": 3.0
+        "total": 3.5
     },
     {
-        "fecha": "2026-12-16 19:49:47",
-        "mesa": 2,
+        "fecha": "2026-12-16 22:25:21",
+        "mesa": 1,
         "camarero": "Cliente (Mesa)",
         "items": {
-            "Krabby Patty": 1
+            "Krabby Meal": 1,
+            "Mineral Seawater": 1
         },
-        "total": 1.25
+        "total": 4.5
     }
 ]

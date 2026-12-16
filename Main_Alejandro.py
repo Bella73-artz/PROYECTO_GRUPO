@@ -1,5 +1,4 @@
 # Importamos la clase Restaurant y el menú de cada rol desde sus archivos
-from turtle import title
 
 from CLASSES_BELLA import Restaurant
 from Client_Diego import menu_cliente

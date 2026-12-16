@@ -15,15 +15,22 @@ class Manager:
         # Los pedidos cobrados y las ventas salen del historial.
         history = load_history()
         total_sales = sum(sale["total"] for sale in history)
-        print(f"Dinero actual del restaurante: {self.restaurant.money:.2f} $")
-        print(f"Pedidos cobrados: {len(history)}")
-        print(f"Ventas totales: {total_sales:.2f} $")
+        table = Table(title="💰 DINERO Y VENTAS")
+        table.add_column("Concepto", style="cyan")
+        table.add_column("Valor", justify="right", style="green")
+        table.add_row("Dinero actual del restaurante", f"{self.restaurant.money:.2f} $")
+        table.add_row("Pedidos cobrados", str(len(history)))
+        table.add_row("Ventas totales", f"{total_sales:.2f} $")
+        print(table)
 
     def show_inventory(self):
         # Enseña los ingredientes y su cantidad, ordenados por nombre
-        print("--- INVENTARIO ---")
+        table = Table(title="📦 INVENTARIO")
+        table.add_column("Ingrediente", style="cyan")
+        table.add_column("Cantidad", justify="right", style="green")
         for ingredient, quantity in sorted(self.restaurant.ingredients.items()):
-            print(f"  {ingredient:<25} {quantity}")
+            table.add_row(ingredient, str(quantity))
+        print(table)
 
     def replenish(self):
         # Primero enseñamos el inventario para que se vea qué hace falta reponer
@@ -56,13 +63,18 @@ class Manager:
         if not history:
             print("Todavía no hay pedidos en el historial.")
             return
-        print("--- HISTORIAL ---")
+        table = Table(title="📜 HISTORIAL", show_lines=True)
+        table.add_column("Fecha")
+        table.add_column("Mesa", justify="right")
+        table.add_column("Camarero", style="magenta")
+        table.add_column("Productos", style="cyan")
+        table.add_column("Total", justify="right", style="green")
         for sale in history:
             # Junta los productos del pedido en una sola línea, tipo "2x Krabby Patty"
-            items = ", ".join(f"{q}x {i}" for i, q in sale["items"].items())
-            print(f"{sale['fecha']} | Mesa {sale['mesa']} | "
-                  f"{sale['camarero']} | {sale['total']:.2f} $")
-            print(f"     {items}")
+            items = "\n".join(f"{q}x {i}" for i, q in sale["items"].items())
+            table.add_row(sale["fecha"], str(sale["mesa"]), str(sale["camarero"]),
+                          items, f"{sale['total']:.2f} $")
+        print(table)
 
 
 def menu_manager(restaurant):
@@ -71,20 +83,14 @@ def menu_manager(restaurant):
     print("Has seleccionado ser gerente.")
 
     while True:
-        print("--- PANEL GERENTE ---")
-        print("1. Ver dinero y ventas")
-        print("2. Ver inventario")
-        print("3. Reponer ingredientes")
-        print("4. Ver historial de pedidos")
-        print("5. Volver al inicio")
 
         print(Panel.fit(
-            "1. Ver dinero y ventas"
-            "2. Ver inventario"
-            "3. Reponer ingredientes"
-            "4. Ver historial de pedidos"
-            "5. Volver al inicio",
-            title="💼 PANEL GERENTE", border_style="cyan"))
+            "1. Ver dinero y ventas\n"
+            "2. Ver inventario\n"
+            "3. Reponer ingredientes\n"
+            "4. Ver historial de pedidos\n"
+            "5. Volver al inicio\n",
+            title="💼 PANEL GERENTE", border_style="red"))
 
         option = input("Seleccione una opción: ").strip()
 
