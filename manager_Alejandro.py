@@ -1,10 +1,15 @@
+# Importamos la función que lee el historial de pedidos cobrados (está en Cuentas)
 from Cuentas_alejandro import load_history
 
 class Manager:
     def __init__(self, restaurant):
+        # Guardamos el restaurante que nos pasan desde main. Es el mismo para todos
+        # los roles, así el gerente ve el dinero y el inventario reales.
         self.restaurant = restaurant
 
     def show_money_and_sales(self):
+        # Enseña el dinero actual, cuántos pedidos se han cobrado y lo vendido en total.
+        # Los pedidos cobrados y las ventas salen del historial.
         history = load_history()
         total_sales = sum(sale["total"] for sale in history)
         print(f"Dinero actual del restaurante: {self.restaurant.money:.2f} $")
@@ -12,24 +17,30 @@ class Manager:
         print(f"Ventas totales: {total_sales:.2f} $")
 
     def show_inventory(self):
+        # Enseña los ingredientes y su cantidad, ordenados por nombre
         print("--- INVENTARIO ---")
         for ingredient, quantity in sorted(self.restaurant.ingredients.items()):
             print(f"  {ingredient:<25} {quantity}")
 
     def replenish(self):
+        # Primero enseñamos el inventario para que se vea qué hace falta reponer
         self.show_inventory()
         ingredient = input("Ingrediente a reponer: ").strip()
 
+        # Comprobamos que el ingrediente existe
         if ingredient not in self.restaurant.ingredients:
             print("Ese ingrediente no existe en el inventario.")
             return
 
+        # Si escriben algo que no es un número, avisamos en vez de romper
         try:
             quantity = int(input("Cantidad a añadir: "))
         except ValueError:
             print("Introduce un número entero.")
             return
 
+        # replenish_stock devuelve False si la cantidad no es válida (por ejemplo, 0
+        # o negativa). Si va bien, guardamos el inventario en el json.
         if self.restaurant.replenish_stock(ingredient, quantity):
             self.restaurant.save_inventory()
             print(f"Repuesto: {ingredient} -> {self.restaurant.ingredients[ingredient]}")
@@ -37,12 +48,14 @@ class Manager:
             print("Cantidad no válida.")
 
     def show_history(self):
+        # Enseña todos los pedidos cobrados que hay guardados en historial.json
         history = load_history()
         if not history:
             print("Todavía no hay pedidos en el historial.")
             return
         print("--- HISTORIAL ---")
         for sale in history:
+            # Junta los productos del pedido en una sola línea, tipo "2x Krabby Patty"
             items = ", ".join(f"{q}x {i}" for i, q in sale["items"].items())
             print(f"{sale['fecha']} | Mesa {sale['mesa']} | "
                   f"{sale['camarero']} | {sale['total']:.2f} $")
@@ -50,6 +63,7 @@ class Manager:
 
 
 def menu_manager(restaurant):
+    # Menú del gerente, se llama desde main
     manager = Manager(restaurant)
     print("Has seleccionado ser gerente.")
 
@@ -72,6 +86,7 @@ def menu_manager(restaurant):
         elif option == "4":
             manager.show_history()
         elif option == "5":
+            # Salimos del bucle y volvemos al menú de roles
             break
         else:
             print("Opción no válida.")
