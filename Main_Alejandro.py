@@ -11,7 +11,6 @@ from rich.panel import Panel
 import pyfiglet
 
 
-
 def main():
     # Creamos el restaurante UNA sola vez. Todos los roles reciben este mismo
     # objeto, así comparten los pedidos, el inventario y el dinero.
